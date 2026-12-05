@@ -22,6 +22,14 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'USEMS backend is running',
+    status: 'healthy',
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'USEMS API is running', timestamp: new Date().toISOString() });
 });
